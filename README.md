@@ -13,6 +13,7 @@ Un fichier unique, `index.html`, entièrement autonome : aucune dépendance à i
 ### Fonctionnalités
 
 - **Présentation des trois offres** (Duo, Gourmande, Liberté) avec compositions détaillées dépliables
+- **Photo dynamique par gamme** — chaque carte affiche la photo du coffret correspondant à la gamme sélectionnée, avec fondu au changement, prévisualisation au survol et retour à la gamme par défaut à la fermeture
 - **Simulateur de commande multi-lignes** — panachage libre de plusieurs références, remise de 10 % calculée par référence conformément aux CGV, TVA réelle par produit (les paniers garnis mêlent vin à 20 % et épicerie à 5,5 %), acompte de 30 %
 - **Calcul de livraison géolocalisé** — saisie d'adresse avec autocomplétion via l'API Adresse (Base Adresse Nationale), estimation de distance depuis la boutique, détection automatique des zones de gratuité, facturation à 1,50 € HT/km au-delà
 - **Récapitulatif imprimable** — feuille propre à en-tête, exportable en PDF par le navigateur
@@ -56,7 +57,7 @@ Chaque push sur `main` déclenche un déploiement en production.
 - [ ] Mentions légales : capital social, TVA intracommunautaire, directeur de publication, licence de débit de boissons, coordonnées de l'hébergeur
 - [ ] CGV : délai de règlement du solde, tribunal compétent, délai de réclamation
 - [ ] Vérifier la localisation des serveurs Web3Forms (mention de transfert hors UE le cas échéant)
-- [ ] Remplacer les visuels issus du dépliant par les photographies dédiées
+- [ ] Remplacer les visuels restants issus du dépliant (photo d'accueil, remise de coffret, carte cadeau, atelier) par des prises de vue dédiées — *les six photos de coffrets et paniers sont à jour*
 - [ ] Confirmer le mode de facturation de la livraison au kilomètre (aller simple ou aller-retour)
 - [ ] Brancher une API de calcul d'itinéraire à la place de l'estimation actuelle (distance à vol d'oiseau majorée de 30 %)
 - [ ] Relecture juridique par un professionnel
