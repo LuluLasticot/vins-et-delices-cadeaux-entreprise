@@ -389,7 +389,19 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .timeline::before{content:'';position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(217,187,108,.15))}
 .tl-item{position:relative;padding:0 0 34px 46px}
 .tl-item::before{content:'';position:absolute;left:5px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--gold);box-shadow:0 0 0 4px var(--dark)}
-.tl-item .date{color:var(--gold);font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin-bottom:4px}
+.tl-item .tl-mot{
+  font-family:var(--serif);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.3rem);
+  color:var(--gold);line-height:1;margin-bottom:10px;letter-spacing:-.01em;
+}
+.tl-item .date{color:rgba(238,227,200,.55);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.tl-item .date b{color:var(--gold);font-weight:900}
+/* la promesse de livraison, mise en avant sans dramatiser */
+.tl-promesse{
+  background:rgba(217,187,108,.1);border-left:3px solid var(--gold);
+  padding:14px 16px;margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--cream);
+}
+.tl-promesse b{color:var(--gold)}
+.tl-souple{margin-top:10px;font-size:14.2px;color:rgba(238,227,200,.62);line-height:1.55;font-style:italic}
 .tl-item h4{font-size:1.16rem;margin:0 0 4px;color:var(--cream)}
 .tl-item p{margin:0;font-size:15px;color:rgba(238,227,200,.72)}
 
@@ -643,7 +655,7 @@ body.bloque{overflow:hidden}
     <a href="#offres">Nos offres</a>
     <a href="#configurateur">Calculer mon budget</a>
     <a href="#ateliers">Ateliers</a>
-    <a href="#planning">Dates limites</a>
+    <a href="#planning">Calendrier</a>
     <a href="#contact">Contact</a>
   </div>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -1035,17 +1047,33 @@ body.bloque{overflow:hidden}
 <section class="sec sec-dark" id="planning" style="background:var(--dark-2)">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">Ne vous laissez pas surprendre</span>
-      <h2 style="color:var(--gold)">Le rétroplanning de vos cadeaux</h2>
+      <span class="kicker">Comment ça se passe</span>
+      <h2 style="color:var(--gold)">Liberté, sérénité, facilité</h2>
       <div class="rule"></div>
-      <p style="color:rgba(238,227,200,.78)">Décembre arrive toujours plus vite que prévu. Une seule date de commande à retenir, et vous êtes livré sereinement.</p>
+      <p style="color:rgba(238,227,200,.78)">Trois étapes, et une seule date à retenir pour être livré avant les fêtes.</p>
     </div>
     <div class="timeline">
-      <div class="tl-item rv"><div class="date">Septembre — Octobre</div><h4>On définit votre sélection</h4><p>Rendez-vous en boutique ou dans vos locaux : nous arrêtons ensemble la sélection, le budget et le volume.</p></div>
-      <div class="tl-item rv d1"><div class="date">Jusqu'au 27 novembre 2026</div><h4>Date limite de commande</h4><p>Formules catalogue comme compositions sur mesure : passé cette date, la disponibilité chez les producteurs n'est plus garantie.</p></div>
-      <div class="tl-item rv d2"><div class="date">Du 15 au 23 décembre 2026</div><h4>Livraisons</h4><p>Créneau convenu ensemble, en un point unique. Remise en main propre possible en boutique.</p></div>
+      <div class="tl-item rv">
+        <div class="tl-mot">Liberté</div>
+        <div class="date">Septembre — Octobre</div>
+        <h4>Composez comme vous l'entendez</h4>
+        <p>Rendez-vous en boutique ou dans vos locaux : nous arrêtons ensemble la sélection, le budget et le volume. Formules du catalogue, panachage de plusieurs gammes ou composition entièrement sur mesure — vous choisissez.</p>
+      </div>
+      <div class="tl-item rv d1">
+        <div class="tl-mot">Sérénité</div>
+        <div class="date">Avant le <b>27 novembre 2026</b></div>
+        <h4>Une seule date à retenir</h4>
+        <p class="tl-promesse">Commandez avant le <b>27 novembre</b> et vous êtes livré entre le <b>15 et le 23 décembre</b>, c'est garanti.</p>
+        <p class="tl-souple">Vous vous y prenez plus tard&nbsp;? Votre commande reste évidemment possible : nous convenons alors ensemble d'une date de livraison, fin décembre ou en janvier, selon les disponibilités chez nos producteurs.</p>
+      </div>
+      <div class="tl-item rv d2">
+        <div class="tl-mot">Facilité</div>
+        <div class="date">Du 15 au 23 décembre 2026</div>
+        <h4>On s'occupe du reste</h4>
+        <p>Livraison en un point unique, sur le créneau convenu ensemble. Remise en main propre possible en boutique. Vous n'avez rien à organiser.</p>
+      </div>
     </div>
-    <p style="text-align:center;color:rgba(238,227,200,.5);font-size:13.4px;margin-top:26px">Un acompte de 30 % est demandé à la commande.</p>
+    <p style="text-align:center;color:rgba(238,227,200,.5);font-size:13.4px;margin-top:26px">Un acompte de 30 % est demandé à la commande. Une question sur les délais&nbsp;? <a href="#contact" style="color:var(--gold)">Parlons-en</a>.</p>
   </div>
 </section>
 
@@ -1083,7 +1111,7 @@ body.bloque{overflow:hidden}
       </div>
       <div class="acc-item">
         <button class="acc-q">Prix, validité et modalités de règlement</button>
-        <div class="acc-a"><div>Tous les prix mentionnés sont unitaires et exprimés en euros HT. Chaque coffret ou corbeille comprend un ensemble de produits différents suivant la catégorie désignée, tout en ayant une garantie de meilleur rapport qualité-prix pour chacune des catégories. L'offre et la composition des coffrets et corbeilles sont valables jusqu'au 31/12/2026. La typicité des produits peut être modifiée en cas de rupture chez le producteur. Un acompte de 30 % est exigé à la commande.</div></div>
+        <div class="acc-a"><div>Tous les prix mentionnés sont unitaires et exprimés en euros HT. Chaque coffret ou corbeille comprend un ensemble de produits différents suivant la catégorie désignée, tout en ayant une garantie de meilleur rapport qualité-prix pour chacune des catégories. L'offre et la composition des coffrets et corbeilles sont valables jusqu'au 31/12/2026. Pour une livraison garantie avant Noël, commander avant le 27 novembre 2026 ; au-delà, la date de livraison est convenue d'un commun accord. La typicité des produits peut être modifiée en cas de rupture chez le producteur. Un acompte de 30 % est exigé à la commande.</div></div>
       </div>
     </div>
   </div>
@@ -1308,7 +1336,7 @@ body.bloque{overflow:hidden}
         <p>Les coffrets et corbeilles peuvent être personnalisés en fonction des goûts, des besoins et du budget de l'acheteur. Le tarif appliqué est alors celui issu de la composition personnalisée et peut ne pas correspondre aux prix du catalogue.</p>
 
         <h3>5. Commande et disponibilité</h3>
-        <p>Toute demande fait l'objet d'une confirmation de commande détaillant les produits fournis. La composition commandée est garantie. En cas d'impossibilité de fournir un ou plusieurs produits à la suite d'une rupture chez le producteur, indépendante de notre volonté, ils sont remplacés par un produit de qualité équivalente ou supérieure. La date limite de commande est fixée au <b>27 novembre 2026</b>.</p>
+        <p>Toute demande fait l'objet d'une confirmation de commande détaillant les produits fournis. La composition commandée est garantie. En cas d'impossibilité de fournir un ou plusieurs produits à la suite d'une rupture chez le producteur, indépendante de notre volonté, ils sont remplacés par un produit de qualité équivalente ou supérieure. Pour une livraison garantie entre le 15 et le 23 décembre 2026, la commande doit être passée avant le <b>27 novembre 2026</b>. Au-delà de cette date, les commandes restent acceptées dans la limite des disponibilités : la date de livraison est alors convenue d'un commun accord.</p>
 
         <h3>6. Livraison</h3>
         <p>La livraison s'effectue en un point unique. Elle est gratuite sur Saint-Saulve, ainsi que sur Valenciennes et dans un rayon de 10 km autour de Valenciennes pour un montant de commande minimum de 150 € HT. En dehors de ces zones et conditions, la livraison est facturée 1,50 € HT par kilomètre. Les distances affichées par le simulateur en ligne sont indicatives ; seule la distance retenue sur la confirmation de commande fait foi.</p>
@@ -1371,7 +1399,7 @@ body.bloque{overflow:hidden}
     validation de la composition et des disponibilités.<br>
     Prix unitaires en euros HT. Remise de 10 % appliquée dès 10 unités d'une même catégorie ; le panachage de
     plusieurs catégories ne donne pas lieu à remise. Acompte de 30 % à la commande.
-    Date limite de commande : 27 novembre 2026.<br>
+    Livraison garantie entre le 15 et le 23 décembre pour toute commande passée avant le 27 novembre 2026 ; au-delà, date de livraison convenue d'un commun accord.<br>
     L'abus d'alcool est dangereux pour la santé. À consommer avec modération.
     EURL VINORISO — RCS Valenciennes B 980 633 879.
   </div>
