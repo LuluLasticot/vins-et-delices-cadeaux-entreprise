@@ -271,6 +271,19 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .calc-row.total{border-bottom:0;padding-top:18px;margin-top:6px;border-top:2px solid var(--bordeaux)}
 .calc-row.total span:first-child{font-family:var(--serif);font-weight:800;font-size:1.1rem;color:var(--bordeaux)}
 .calc-row .amount{font-family:var(--serif);font-weight:800;font-size:1.3rem;color:var(--bordeaux)}
+/* montant pas encore calculable : volontairement discret, pour ne pas
+   passer pour un champ de saisie */
+.calc-row .amount.attente{
+  font-family:var(--sans);font-weight:400;font-size:14.5px;font-style:italic;color:#8A6A6E;
+}
+.calc-action{padding:2px 0 10px;text-align:right;border-bottom:1px solid rgba(94,25,45,.12);margin-top:-6px}
+.calc-action button{
+  background:none;border:0;padding:4px 0;font:inherit;font-size:13.4px;font-weight:700;
+  color:var(--bordeaux);text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.calc-action button:hover{color:var(--gold-2)}
+.calc-action button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 .calc-row.total .amount{font-size:2.15rem}
 .calc-note{font-size:12.8px;color:#7A5A5E;margin-top:8px;line-height:1.5}
 .flag{display:flex;gap:10px;align-items:flex-start;background:rgba(217,187,108,.2);border-left:3px solid var(--gold-2);padding:12px 14px;margin:18px 0 0;font-size:13.6px;color:#4E3236}
@@ -342,14 +355,32 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .helper-out{font-size:13.4px;color:var(--gold);margin:12px 0 0;display:none}
 
 /* adresse */
-.addr-wrap{position:relative;margin-top:14px;display:none}
+/* la saisie d'adresse est une etape a part entiere : encadree, titree
+   et mise en evidence a l'activation, pour qu'on ne la manque pas */
+.addr-wrap{margin-top:16px;display:none}
 .addr-wrap.on{display:block}
-.addr-wrap input{
-  width:100%;padding:12px 14px;background:rgba(238,227,200,.08);border:1px solid rgba(238,227,200,.28);
-  color:var(--cream);font:inherit;font-size:15px;border-radius:3px;
+.addr-card{
+  background:rgba(217,187,108,.09);border:1px solid rgba(217,187,108,.34);
+  border-left:3px solid var(--gold);padding:18px 20px 20px;border-radius:3px;
 }
-.addr-wrap input:focus{outline:none;border-color:var(--gold)}
-.addr-wrap input::placeholder{color:rgba(238,227,200,.4)}
+.addr-wrap.attire .addr-card{animation:attire 1.9s cubic-bezier(.2,.7,.3,1)}
+@keyframes attire{
+  0%{box-shadow:0 0 0 0 rgba(217,187,108,.55);background:rgba(217,187,108,.22)}
+  60%{box-shadow:0 0 0 12px rgba(217,187,108,0);background:rgba(217,187,108,.13)}
+  100%{box-shadow:0 0 0 0 rgba(217,187,108,0);background:rgba(217,187,108,.09)}
+}
+.addr-label{
+  display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:900;color:var(--gold);margin-bottom:12px;
+}
+.addr-label svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex:0 0 auto}
+.addr-field{position:relative}
+.addr-wrap input{
+  width:100%;padding:14px 16px;background:var(--dark-2);border:1px solid rgba(238,227,200,.34);
+  color:var(--cream);font:inherit;font-size:15.5px;border-radius:3px;
+}
+.addr-wrap input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,187,108,.24)}
+.addr-wrap input::placeholder{color:rgba(238,227,200,.42)}
 .addr-list{
   position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--dark-2);border:1px solid rgba(217,187,108,.35);
   z-index:20;max-height:212px;overflow-y:auto;display:none;box-shadow:0 14px 34px rgba(0,0,0,.5);
@@ -979,9 +1010,17 @@ body.bloque{overflow:hidden}
         <div class="hint" id="livHint">Livraison offerte en un point unique sur Saint-Saulve.</div>
 
         <div class="addr-wrap" id="addrWrap">
-          <input type="text" id="addr" autocomplete="off" placeholder="Saisissez votre adresse de livraison…" aria-label="Adresse de livraison">
-          <div class="addr-list" id="addrList" role="listbox"></div>
-          <div class="addr-res" id="addrRes"></div>
+          <div class="addr-card">
+            <label class="addr-label" for="addr">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              Votre adresse de livraison
+            </label>
+            <div class="addr-field">
+              <input type="text" id="addr" autocomplete="off" placeholder="Numéro, rue, code postal…" aria-label="Adresse de livraison">
+              <div class="addr-list" id="addrList" role="listbox"></div>
+            </div>
+            <div class="addr-res" id="addrRes"></div>
+          </div>
         </div>
 
         <div class="flag" style="margin-top:30px;background:rgba(238,227,200,.06);border-color:var(--gold);color:rgba(238,227,200,.78)">
@@ -1006,6 +1045,12 @@ body.bloque{overflow:hidden}
           <div class="calc-row" style="margin-top:14px"><span>Sous-total HT</span><span class="amount" id="tSub">—</span></div>
           <div class="calc-row discount" id="rowDisc"><span>Remises quantitatives</span><span class="amount" id="tDisc">—</span></div>
           <div class="calc-row"><span id="livLabel">Livraison</span><span class="amount" id="tLiv">Offerte</span></div>
+          <div class="calc-action" id="livAction" style="display:none">
+            <button type="button" id="goAddr">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              Indiquer mon adresse pour chiffrer la livraison
+            </button>
+          </div>
           <div class="calc-row total"><span>Total HT</span><span class="amount" id="tTot">—</span></div>
           <div class="calc-note" id="tNote"></div>
           </div>
@@ -1630,14 +1675,33 @@ document.querySelectorAll('#seg2 button').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('#seg2 button').forEach(function(x){x.classList.remove('on')});
     b.classList.add('on'); livraison=b.dataset.liv;
-    document.getElementById('addrWrap').classList.toggle('on',livraison==='out');
+    var wrap=document.getElementById('addrWrap');
+    wrap.classList.toggle('on',livraison==='out');
+    if(livraison==='out') setTimeout(function(){ pointerAdresse(false); },60);
     var h=document.getElementById('livHint');
     if(livraison==='ss') h.textContent='Livraison offerte en un point unique sur Saint-Saulve.';
     else if(livraison==='val') h.textContent='Offerte dès '+SEUIL_FRANCO+' € HT de commande sur Valenciennes et 10 km alentour.';
-    else h.textContent='Saisissez votre adresse : nous estimons la distance depuis la boutique et appliquons '+eur(PRIX_KM)+' HT par kilomètre.';
+    else h.innerHTML='Renseignez votre adresse ci-dessous&nbsp;: nous estimons la distance depuis la boutique et appliquons '+eur(PRIX_KM)+' HT par kilomètre.';
     calculer();
   });
 });
+
+/* Amène l'attention sur le champ d'adresse : mise en évidence brève,
+   et défilement seulement si le champ n'est pas déjà à l'écran. */
+function pointerAdresse(defiler){
+  var wrap=document.getElementById('addrWrap'), champ=document.getElementById('addr');
+  if(!wrap.classList.contains('on')) return;
+  var r=wrap.getBoundingClientRect();
+  var visible = r.top>80 && r.bottom<window.innerHeight;
+  if(defiler && !visible){
+    wrap.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){ champ.focus({preventScroll:true}); },420);
+  } else {
+    champ.focus({preventScroll:true});
+  }
+  wrap.classList.remove('attire'); void wrap.offsetWidth; wrap.classList.add('attire');
+}
+document.getElementById('goAddr').addEventListener('click',function(){ pointerAdresse(true); });
 
 /* ---- géocodage (API Adresse — Base Adresse Nationale, sans clé) ---- */
 function distance(a,b){
@@ -1749,7 +1813,7 @@ function calculer(){
   var apresRemise=sousTotalHT-remises;
 
   /* livraison */
-  var fraisLiv=0, txtLiv='Offerte', labelLiv='Livraison';
+  var fraisLiv=0, txtLiv='Offerte', labelLiv='Livraison', attenteAdresse=false;
   if(livraison==='val'){
     if(apresRemise>=SEUIL_FRANCO){ txtLiv='Offerte'; }
     else { txtLiv='Nous consulter'; labelLiv='Livraison <span style="font-size:12px;opacity:.7">(offerte dès '+SEUIL_FRANCO+' € HT)</span>'; }
@@ -1763,8 +1827,11 @@ function calculer(){
       fraisLiv=distanceKm*PRIX_KM; txtLiv=eur(fraisLiv);
       labelLiv='Livraison <span style="font-size:12px;opacity:.7">('+distanceKm.toLocaleString('fr-FR')+' km × '+eur(PRIX_KM)+')</span>';
     }
-    else { txtLiv='Saisissez votre adresse'; }
+    else { txtLiv='À calculer'; attenteAdresse=true; }
   }
+
+  document.getElementById('tLiv').classList.toggle('attente',attenteAdresse);
+  document.getElementById('livAction').style.display=attenteAdresse?'block':'none';
 
   var totalHT=apresRemise+fraisLiv;
   document.getElementById('tSub').textContent=eur(sousTotalHT);
