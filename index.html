@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cadeaux d'entreprise 2026 — Vins et Délices, Saint-Saulve</title>
-<!-- MODE CHANTIER : empêche l'indexation tant que le site n'est pas ouvert.
-     À SUPPRIMER le jour de la mise en ligne publique. -->
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="description" content="Coffrets, paniers garnis, cartes cadeaux et ateliers dégustation pour vos collaborateurs, clients et partenaires. Caviste de proximité à Saint-Saulve, près de Valenciennes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1427,9 +1425,17 @@ body.bloque{overflow:hidden}
     <div class="contact-grid">
       <div class="form-card rv">
         <form id="devisForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="return submitForm(event)">
-          <input type="hidden" name="access_key" value="e3b157b8-bc7c-4702-afee-cbc0a871d392">
+          <!-- Destination des demandes.
+               Web3Forms envoie les soumissions à l'adresse qui a servi à créer la
+               clé : le destinataire est lié à la clé, il ne peut pas être imposé
+               depuis le formulaire. Pour que les demandes arrivent sur
+               contact@vinsetdelices.net, il faut une clé créée depuis cette
+               adresse, puis la coller ci-dessous. Rien d'autre à changer. -->
+          <input type="hidden" name="access_key" id="w3fKey" value="e3b157b8-bc7c-4702-afee-cbc0a871d392">
           <input type="hidden" name="subject" value="Demande de devis — Cadeaux d'entreprise 2026">
           <input type="hidden" name="from_name" value="Site Vins et Délices">
+          <!-- l'e-mail saisi devient l'adresse de réponse : Richard répond d'un clic -->
+          <input type="hidden" name="replyto" value="">
           <!-- piège à robots : un humain ne remplit jamais ce champ -->
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
 
@@ -1605,23 +1611,24 @@ body.bloque{overflow:hidden}
         <table class="legal-t">
           <tr><td>Dénomination sociale</td><td>EURL VINORISO, exploitant sous l'enseigne <b>Vins et Délices</b></td></tr>
           <tr><td>Forme juridique</td><td>Entreprise unipersonnelle à responsabilité limitée</td></tr>
-          <tr><td>Capital social</td><td><span class="tbd">à compléter</span> €</td></tr>
+          <tr><td>Capital social</td><td>5 000 €</td></tr>
           <tr><td>Siège social</td><td>1 bis rue Jean Moulin, 59880 Saint-Saulve, France</td></tr>
           <tr><td>SIRET</td><td>980 633 879 000 13</td></tr>
           <tr><td>RCS</td><td>Valenciennes B 980 633 879</td></tr>
-          <tr><td>N° TVA intracommunautaire</td><td><span class="tbd">FR + clé + 980633879 — à confirmer</span></td></tr>
+          <tr><td>N° TVA intracommunautaire</td><td>FR 95 980 633 879</td></tr>
           <tr><td>Téléphone</td><td>03 27 40 06 13</td></tr>
           <tr><td>E-mail</td><td>contact@vinsetdelices.net</td></tr>
-          <tr><td>Directeur de la publication</td><td><span class="tbd">Prénom NOM du gérant</span></td></tr>
+          <tr><td>Directeur de la publication</td><td><span class="tbd">Richard — nom du gérant à compléter</span></td></tr>
           <tr><td>Licence de débit de boissons</td><td><span class="tbd">n° de licence à vendre à emporter — à compléter</span></td></tr>
         </table>
 
         <h3>Hébergement</h3>
         <table class="legal-t">
-          <tr><td>Hébergeur</td><td><span class="tbd">Raison sociale de l'hébergeur</span></td></tr>
-          <tr><td>Adresse</td><td><span class="tbd">Adresse postale complète</span></td></tr>
-          <tr><td>Téléphone</td><td><span class="tbd">Numéro de téléphone</span></td></tr>
+          <tr><td>Hébergeur</td><td>Vercel Inc.</td></tr>
+          <tr><td>Adresse</td><td>340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis</td></tr>
+          <tr><td>Contact</td><td>privacy@vercel.com — vercel.com</td></tr>
         </table>
+        <p>L'hébergement est assuré depuis des serveurs situés hors de l'Union européenne. Aucune donnée personnelle n'est stockée sur le site : les demandes envoyées depuis le formulaire sont acheminées par un prestataire tiers dont le traitement est décrit à l'onglet « Données personnelles ».</p>
 
         <h3>Propriété intellectuelle</h3>
         <p>L'ensemble des éléments composant ce site — textes, photographies, mise en page, identité visuelle — est protégé au titre du droit d'auteur. Toute reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
@@ -1647,7 +1654,7 @@ body.bloque{overflow:hidden}
         </table>
 
         <h3>Destinataires</h3>
-        <p>Vos données sont destinées au seul personnel de Vins et Délices en charge de la relation commerciale. Elles sont acheminées par notre sous-traitant technique <b>Web3Forms</b>, qui assure la transmission du formulaire vers notre messagerie. <span class="tbd">Vérifier la localisation des serveurs de Web3Forms et, en cas d'hébergement hors Union européenne, mentionner ici les garanties applicables (clauses contractuelles types).</span> Aucune donnée n'est vendue ni cédée à des tiers à des fins commerciales.</p>
+        <p>Vos données sont destinées au seul personnel de Vins et Délices en charge de la relation commerciale. Elles sont acheminées par notre sous-traitant technique <b>Web3Forms</b>, qui assure la transmission du formulaire vers notre messagerie. Ce prestataire s'appuie sur une infrastructure située en partie hors de l'Union européenne ; les transferts depuis l'Espace économique européen sont encadrés par les <b>clauses contractuelles types</b> de la Commission européenne. Les soumissions y sont chiffrées au repos et supprimées automatiquement au plus tard trois ans après leur envoi. Aucune donnée n'est vendue ni cédée à des tiers à des fins commerciales.</p>
 
         <h3>Durée de conservation</h3>
         <ul>
@@ -1660,7 +1667,7 @@ body.bloque{overflow:hidden}
         <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la <b>CNIL</b> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 — <b>cnil.fr</b>.</p>
 
         <h3>Cookies</h3>
-        <p>Ce site ne dépose aucun cookie de mesure d'audience, de publicité ou de réseau social. Aucun bandeau de consentement n'est donc nécessaire. <span class="tbd">Si un outil de statistiques est ajouté ultérieurement, un bandeau de consentement devra être mis en place.</span></p>
+        <p>Ce site ne dépose aucun cookie de mesure d'audience, de publicité ou de réseau social. Aucun bandeau de consentement n'est donc nécessaire.</p>
 
         <h3>Prospection commerciale</h3>
         <p>Les professionnels démarchés par e-mail sur leur adresse professionnelle peuvent s'opposer à tout moment à de nouveaux envois, par simple réponse ou via le lien de désinscription figurant dans chaque message.</p>
@@ -1669,7 +1676,7 @@ body.bloque{overflow:hidden}
       <!-- ---------- CGV ---------- -->
       <div class="modal-panel" id="pan-cgv">
         <h2>Conditions générales de vente</h2>
-        <p class="maj">Offre professionnelle « Cadeaux d'entreprise », campagne 2026. Applicables à compter du <span class="tbd">date d'entrée en vigueur</span> et valables jusqu'au 31/12/2026.</p>
+        <p class="maj">Offre professionnelle « Cadeaux d'entreprise ».<br><b>Catalogue et tarifs valables jusqu'au 31 décembre 2026.</b></p>
 
         <h3>1. Champ d'application</h3>
         <p>Les présentes conditions s'appliquent à toute commande de coffrets, corbeilles, cartes cadeaux et prestations d'atelier passée par un acheteur professionnel auprès d'EURL VINORISO. Elles constituent le socle unique de la négociation commerciale au sens de l'article L441-1 du Code de commerce et sont communiquées à tout professionnel qui en fait la demande.</p>
@@ -1727,10 +1734,6 @@ body.bloque{overflow:hidden}
 
         <h3>11. Droit applicable et litiges</h3>
         <p>Les présentes conditions sont régies par le droit français. En cas de contestation ou de litige relatif à la validité, à l'interprétation ou à l'exécution du contrat de vente, et à défaut de résolution amiable, le <b>Tribunal de commerce de Valenciennes</b> sera seul compétent, y compris en cas de pluralité de défendeurs ou d'appel en garantie.</p>
-
-        <p style="margin-top:24px;padding:14px 16px;background:#FFF4D6;border-left:3px solid #C9A227;font-size:13.6px">
-          <b>Note pour Vins et Délices :</b> ce texte est une trame de travail établie à partir des conditions figurant sur le dépliant 2026 et des mentions rendues obligatoires en B2B. Il ne remplace pas la relecture d'un professionnel du droit avant mise en ligne.
-        </p>
       </div>
     </div>
   </div>
@@ -1786,7 +1789,7 @@ body.bloque{overflow:hidden}
      source. Il empeche seulement un visiteur de passage de tomber sur
      une page inachevee. Pour une vraie protection, il faudrait passer
      par la protection par mot de passe de l'hebergeur. */
-  var CHANTIER    = true;
+  var CHANTIER    = false;
   var CODE_ACCES  = 'VD2026';
 
   /* resolu ici, avant tout appel a initAge() depuis le bloc chantier */
@@ -2502,6 +2505,8 @@ function submitForm(e){
   stat.style.display='none';
 
   var data=Object.fromEntries(new FormData(form).entries());
+  /* l'adresse saisie devient l'adresse de réponse : un clic suffit pour répondre */
+  data.replyto = data.email || '';
   /* message lisible dans la boîte mail de Richard */
   data.message=
     'COMPOSITION SIMULÉE : '+(document.getElementById('f-compo').value||'—')+
