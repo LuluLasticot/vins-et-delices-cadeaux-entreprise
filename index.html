@@ -333,6 +333,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   letter-spacing:.06em;padding:2px 8px;border-radius:100px;margin-left:7px;text-transform:uppercase;
 }
 .pill-todo{background:rgba(217,187,108,.16);color:var(--gold)}
+.fam-note{font-size:12.6px;line-height:1.5;color:rgba(238,227,200,.5);margin:10px 0 0;padding-left:1px}
+.fam-note b{color:var(--gold);font-weight:700}
+.parrain-group{margin-top:26px;padding:16px 16px 14px;background:rgba(217,187,108,.06);
+  border:1px solid rgba(217,187,108,.26);border-radius:4px}
+.parrain-group .fam-label{border-bottom:0;padding-bottom:0;margin-bottom:11px;color:var(--gold)}
+.parrain-in input{
+  width:100%;padding:10px 12px;background:rgba(238,227,200,.07);border:1px solid rgba(238,227,200,.28);
+  color:var(--cream);font:inherit;font-size:14.6px;border-radius:3px;
+}
+.parrain-in input::placeholder{color:rgba(238,227,200,.38)}
+.parrain-in input:focus{outline:none;border-color:var(--gold);background:rgba(217,187,108,.1)}
 .money-in{display:flex;align-items:center;gap:8px}
 .money-in input{
   width:96px;padding:9px 11px;background:rgba(238,227,200,.07);border:1px solid rgba(238,227,200,.28);
@@ -1116,19 +1127,27 @@ body.bloque{overflow:hidden}
           </div>
           <label class="chk">
             <input type="checkbox" id="chkAtelier">
-            <span>J'aimerais aussi un <b>atelier dégustation</b> (œnologie ou spiritueux, dans vos locaux ou en boutique) — chiffré sur devis.</span>
+            <span>J'aimerais aussi un <b>atelier dégustation</b> (œnologie ou spiritueux, dans vos locaux ou en boutique) — conditions et tarif à voir ensemble, en boutique ou par téléphone.</span>
           </label>
+          <p class="fam-note">Cartes cadeaux et ateliers n'entrent pas dans le calcul de la remise, qui porte sur les coffrets et paniers.</p>
+        </div>
+
+        <div class="fam-group parrain-group">
+          <div class="fam-label">Vous venez de la part de quelqu'un&nbsp;?</div>
+          <div class="parrain-in">
+            <input type="text" id="parrainNom" placeholder="Nom de l'entreprise qui vous a recommandé" aria-label="Nom du parrain">
+          </div>
+          <p class="fam-note">Si c'est votre première commande professionnelle chez nous, vous obtenez tous les deux <b>10 % dès 500 € HT</b> — au lieu de 5 %. Non cumulable avec la remise sur volume.</p>
         </div>
 
         <div class="step-title" style="margin-top:34px"><i>2</i> Livraison</div>
         <p class="step-sub">En un point unique, sur le créneau de votre choix.</p>
 
         <div class="seg" id="seg2">
-          <button type="button" data-liv="ss" class="on">Saint-Saulve</button>
-          <button type="button" data-liv="val">Valenciennes &amp; 10 km</button>
-          <button type="button" data-liv="out">Au-delà</button>
+          <button type="button" data-liv="retrait" class="on">Retrait en boutique</button>
+          <button type="button" data-liv="livraison">Livraison en un point unique</button>
         </div>
-        <div class="hint" id="livHint">Livraison offerte en un point unique sur Saint-Saulve.</div>
+        <div class="hint" id="livHint">Vous venez chercher votre commande à Saint-Saulve, sur le créneau convenu. Aucun frais.</div>
 
         <div class="addr-wrap" id="addrWrap">
           <div class="addr-card">
@@ -1164,7 +1183,7 @@ body.bloque{overflow:hidden}
 
           <div id="totaux">
           <div class="calc-row" style="margin-top:14px"><span>Sous-total HT</span><span class="amount" id="tSub">—</span></div>
-          <div class="calc-row discount" id="rowDisc"><span>Remises quantitatives</span><span class="amount" id="tDisc">—</span></div>
+          <div class="calc-row discount" id="rowDisc"><span id="discLabel">Remise</span><span class="amount" id="tDisc">—</span></div>
           <div class="calc-row"><span id="livLabel">Livraison</span><span class="amount" id="tLiv">Offerte</span></div>
           <div class="calc-action" id="livAction" style="display:none">
             <button type="button" id="goAddr">
@@ -1252,8 +1271,8 @@ body.bloque{overflow:hidden}
       <div class="rule"></div>
     </div>
     <div class="reassure">
-      <div class="rea rv"><h4>Remise de 10 %</h4><p>Dès 10 coffrets ou corbeilles d'une même catégorie commandés.</p></div>
-      <div class="rea rv d1"><h4>Livraison offerte</h4><p>Sur Saint-Saulve, et sur Valenciennes + 10 km dès 150 € HT de commande.</p></div>
+      <div class="rea rv"><h4>Jusqu'à 10 % de remise</h4><p>5 % dès 500 € HT de coffrets, 10 % dès 1 000 € HT. Le panachage compte intégralement.</p></div>
+      <div class="rea rv d1"><h4>Livraison offerte</h4><p>Dès 200 € HT sur les 35 communes de Valenciennes Métropole. Retrait en boutique possible.</p></div>
       <div class="rea rv d2"><h4>Composition garantie</h4><p>En cas de rupture chez un producteur, remplacement par un produit de qualité équivalente ou supérieure.</p></div>
       <div class="rea rv d3"><h4>Sur mesure possible</h4><p>Coffrets personnalisés selon vos goûts, vos besoins et votre budget.</p></div>
     </div>
@@ -1261,7 +1280,7 @@ body.bloque{overflow:hidden}
     <div class="acc rv" style="margin-top:56px">
       <div class="acc-item">
         <button class="acc-q">Comment fonctionne la remise quantitative&nbsp;?</button>
-        <div class="acc-a"><div>Une remise de 10 % est accordée pour toute commande d'un minimum de 10 coffrets ou corbeilles d'une même catégorie. Le panachage de plusieurs types et catégories de coffrets ou corbeilles ne donne pas lieu à remise quantitative, même si le total commandé représente plus de 10 unités.</div></div>
+        <div class="acc-a"><div>La remise est calculée sur le montant total hors taxes de votre commande de coffrets et paniers, frais de livraison exclus : <b>5 % à partir de 500 € HT</b>, <b>10 % à partir de 1 000 € HT</b>. Le panachage de plusieurs offres et de plusieurs gammes compte intégralement dans ce total. Les cartes cadeaux et les ateliers dégustation n'entrent pas dans l'assiette de la remise.<br><br>Si vous venez de la part d'un client professionnel, vous obtenez tous les deux <b>10 % dès 500 € HT</b>. Cette remise de parrainage n'est pas cumulable avec la remise sur volume et le taux appliqué ne peut dépasser 10 %.</div></div>
       </div>
       <div class="acc-item">
         <button class="acc-q">Puis-je faire composer un coffret sur mesure&nbsp;?</button>
@@ -1269,7 +1288,7 @@ body.bloque{overflow:hidden}
       </div>
       <div class="acc-item">
         <button class="acc-q">Quelles sont les conditions de livraison&nbsp;?</button>
-        <div class="acc-a"><div>Livraison possible en un point unique : gratuite sur Saint-Saulve ; gratuite sur Valenciennes et dans un rayon de 10 km autour de Valenciennes pour un montant de commande minimum de 150 € HT. En dehors de ces zones et conditions, la livraison est facturée 1,50 € HT/km.</div></div>
+        <div class="acc-a"><div>Deux possibilités : <b>le retrait en boutique</b> à Saint-Saulve, sans frais, sur le créneau convenu ; ou <b>la livraison en un point unique</b>, dont le jour et l'heure sont arrêtés ensemble.<br><br>Sur les <b>35 communes de Valenciennes Métropole</b>, la livraison est offerte dès 200 € HT de commande ; en dessous de ce montant elle est facturée 15 € HT. Au-delà de ce territoire, elle est facturée <b>1,50 € HT le kilomètre</b>, sur le trajet aller simple depuis la boutique, arrondi au kilomètre supérieur.<br><br>Le simulateur calcule l'itinéraire routier réel à partir de votre adresse. Ce chiffre reste indicatif : seule la distance retenue sur la confirmation de commande fait foi.</div></div>
       </div>
       <div class="acc-item">
         <button class="acc-q">Et si un produit n'est plus disponible&nbsp;?</button>
@@ -1277,7 +1296,7 @@ body.bloque{overflow:hidden}
       </div>
       <div class="acc-item">
         <button class="acc-q">Prix, validité et modalités de règlement</button>
-        <div class="acc-a"><div>Tous les prix mentionnés sont unitaires et exprimés en euros HT. Chaque coffret ou corbeille comprend un ensemble de produits différents suivant la catégorie désignée, tout en ayant une garantie de meilleur rapport qualité-prix pour chacune des catégories. L'offre et la composition des coffrets et corbeilles sont valables jusqu'au 31/12/2026. Pour une livraison garantie avant Noël, commander avant le 27 novembre 2026 ; au-delà, la date de livraison est convenue d'un commun accord. La typicité des produits peut être modifiée en cas de rupture chez le producteur. Un acompte de 30 % est exigé à la commande.</div></div>
+        <div class="acc-a"><div>Tous les prix mentionnés sont unitaires et exprimés en euros HT, et sont majorés de la TVA au taux en vigueur au jour de la facturation. Chaque coffret ou corbeille comprend un ensemble de produits différents suivant la catégorie désignée, avec une garantie de meilleur rapport qualité-prix pour chacune des catégories. Les prix des catalogues et propositions commerciales sont donnés à titre indicatif : la validité d'une offre est celle indiquée sur le devis correspondant.<br><br>La commande devient ferme après signature du devis portant la mention « Bon pour accord ». Un <b>acompte de 30 %</b> est exigé à la commande ; la préparation ne débute qu'à réception de cet acompte, et le solde est payable à la livraison. Pour une livraison garantie entre le 15 et le 23 décembre 2026, commander avant le <b>27 novembre 2026</b> ; au-delà, la date de livraison est convenue d'un commun accord. En cas de rupture chez le producteur, le produit est remplacé par un produit de qualité et de valeur équivalente ou supérieure, sans modification du prix.</div></div>
       </div>
     </div>
   </div>
@@ -1323,6 +1342,11 @@ body.bloque{overflow:hidden}
           <div class="form-row">
             <div><label for="f-ville">Ville de livraison</label><input id="f-ville" name="ville" placeholder="Ex. Valenciennes"></div>
             <div><label for="f-date">Livraison souhaitée</label><input id="f-date" name="date_livraison" type="date" min="2026-12-01" max="2026-12-23" value="2026-12-18"></div>
+          </div>
+
+          <div class="form-row">
+            <div><label for="f-parrain">Vous venez de la part de&nbsp;? <span style="opacity:.6;font-weight:400">(facultatif)</span></label><input id="f-parrain" name="parrain" placeholder="Nom de l'entreprise qui vous a recommandé"></div>
+            <div><label for="f-retrait">Retrait ou livraison</label><input id="f-retrait" name="mode_remise" readonly value="Retrait en boutique"></div>
           </div>
 
           <label for="f-msg">Précisions</label>
@@ -1541,20 +1565,33 @@ body.bloque{overflow:hidden}
         <h3>2. Prix</h3>
         <p>Tous les prix mentionnés sont unitaires et exprimés en euros hors taxes. Chaque coffret ou corbeille comprend un ensemble de produits différents suivant la catégorie désignée, avec une garantie de meilleur rapport qualité-prix pour chacune des catégories. Les visuels servent d'illustration et ne sont pas contractuels ; ils sont fidèles à la composition-type. La TVA applicable varie selon la nature des produits composant le coffret.</p>
 
-        <h3>3. Remise quantitative</h3>
-        <p>Une remise de 10 % est accordée pour toute commande d'un minimum de 10 coffrets ou corbeilles d'une même catégorie. Le panachage de plusieurs types et catégories de coffrets ou corbeilles ne donne pas lieu à remise quantitative, même si le total commandé représente plus de 10 unités.</p>
+        <h3>3. Remises quantitatives et parrainage</h3>
+        <h4>Remises sur volume</h4>
+        <p>Les remises de prix sont calculées exclusivement sur le montant total hors taxes de la commande de coffrets, frais de livraison exclus. Les cartes cadeaux et les prestations d'animation œnologique n'entrent pas dans cette assiette.</p>
+        <p>De 500 € HT à 999,99 € HT : remise immédiate de <b>5 %</b> sur l'ensemble de la commande. Dès 1 000 € HT : remise immédiate de <b>10 %</b> sur l'ensemble de la commande.</p>
+        <h4>Offre parrainage</h4>
+        <p>Lorsqu'un client professionnel (le Parrain) recommande les services de l'EURL VINORISO à un autre professionnel (le Filleul) et que ce dernier valide sa commande de fin d'année, le Parrain et le Filleul bénéficient tous deux de la remise maximale de <b>10 % dès 500 € HT</b> de commande chacun. Si le Parrain n'a pas encore validé sa commande, la remise de 10 % est appliquée directement sur son devis dès 500 € HT d'achat. Si le Parrain a déjà été facturé, la remise est convertie en un bon d'achat d'une valeur équivalente à 10 % du montant HT de sa commande initiale, valable un an sur l'ensemble des produits et prestations de la boutique « Vins et Délices », 1 bis rue Jean Moulin à Saint-Saulve.</p>
+        <h4>Éligibilité et non-cumul</h4>
+        <p>L'offre parrainage n'est valable que si le Filleul passe une commande professionnelle pour la première fois auprès de l'EURL VINORISO ; il peut toutefois être déjà client à titre particulier. Les remises de parrainage et les remises sur volume ne sont pas cumulables entre elles : la remise appliquée à une même commande ne peut excéder 10 %.</p>
 
         <h3>4. Personnalisation</h3>
         <p>Les coffrets et corbeilles peuvent être personnalisés en fonction des goûts, des besoins et du budget de l'acheteur. Le tarif appliqué est alors celui issu de la composition personnalisée et peut ne pas correspondre aux prix du catalogue.</p>
 
         <h3>5. Commande et disponibilité</h3>
-        <p>Toute demande fait l'objet d'une confirmation de commande détaillant les produits fournis. La composition commandée est garantie. En cas d'impossibilité de fournir un ou plusieurs produits à la suite d'une rupture chez le producteur, indépendante de notre volonté, ils sont remplacés par un produit de qualité équivalente ou supérieure. Pour une livraison garantie entre le 15 et le 23 décembre 2026, la commande doit être passée avant le <b>27 novembre 2026</b>. Au-delà de cette date, les commandes restent acceptées dans la limite des disponibilités : la date de livraison est alors convenue d'un commun accord.</p>
+        <p>Toute commande fait l'objet d'une confirmation écrite détaillant les produits fournis. <b>La commande devient ferme et définitive après signature du devis par le client portant la mention « Bon pour accord ».</b> La composition commandée est garantie. En cas d'impossibilité de fournir un ou plusieurs produits à la suite d'une rupture chez le producteur, indépendante de notre volonté, ils sont remplacés par un produit de qualité équivalente ou supérieure. Pour une livraison garantie entre le 15 et le 23 décembre 2026, la commande doit être passée avant le <b>27 novembre 2026</b>. Au-delà de cette date, les commandes restent acceptées dans la limite des disponibilités : la date de livraison est alors convenue d'un commun accord.</p>
 
-        <h3>6. Livraison</h3>
-        <p>La livraison s'effectue en un point unique. Elle est gratuite sur Saint-Saulve, ainsi que sur Valenciennes et dans un rayon de 10 km autour de Valenciennes pour un montant de commande minimum de 150 € HT. En dehors de ces zones et conditions, la livraison est facturée 1,50 € HT par kilomètre. Les distances affichées par le simulateur en ligne sont indicatives ; seule la distance retenue sur la confirmation de commande fait foi.</p>
+        <h3>6. Livraison et modalités de transport</h3>
+        <h4>Retrait et zones de livraison</h4>
+        <p>Les commandes peuvent être retirées à la boutique « Vins et Délices » à Saint-Saulve, sans frais. Les livraisons sont possibles en un point unique ; le jour et l'heure de livraison sont convenus d'un commun accord.</p>
+        <p>Sauf en cas de non-conformité de la commande, si la livraison est refusée par le client, les frais de livraison restent à sa charge, sauf si l'EURL VINORISO est prévenue au plus tard la veille de la livraison avant 19 h. Si une autre livraison est demandée ultérieurement par le client, elle donne lieu à une nouvelle facturation des frais de livraison.</p>
+        <p>Les frais de livraison sont calculés en fonction de la zone géographique et du montant de la commande. Sur les <b>communes de Valenciennes Métropole</b>, la livraison est gratuite pour toute commande d'un montant supérieur ou égal à <b>200 € HT</b> ; pour toute commande inférieure à 200 € HT, elle est facturée <b>15 € HT</b>. Pour les autres destinations, les frais de livraison sont de <b>1,50 € HT par kilomètre</b>.</p>
+        <h4>Calcul du tarif kilométrique</h4>
+        <p>Pour toutes les livraisons soumises aux frais kilométriques, la distance prise en compte est calculée sur le <b>trajet aller simple uniquement, arrondie au kilomètre supérieur</b>. Le point de départ est fixé depuis les locaux de l'EURL VINORISO, 1 bis rue Jean Moulin à Saint-Saulve, jusqu'au lieu de livraison indiqué par le client, selon l'itinéraire routier le plus direct. Les frais sont calculés pour une livraison en un seul point. Les distances affichées par le simulateur en ligne sont indicatives ; seule la distance retenue sur la confirmation de commande fait foi.</p>
+        <h4>Conditions de réception et réserves</h4>
+        <p>Le client est tenu de vérifier l'état des colis et la conformité des produits au moment de la livraison. En cas de casse, d'avarie ou de produit manquant, des réserves manuscrites précises, datées et motivées doivent être obligatoirement inscrites sur le bon de transport en présence du livreur, et signalées sous <b>48 heures</b> à l'EURL VINORISO.</p>
 
         <h3>7. Règlement</h3>
-        <p>Un acompte de 30 % est exigé à la commande. Le solde est payable <span class="tbd">à la livraison / à 30 jours — à trancher avec le gérant</span>, sans que le délai convenu puisse excéder 60 jours à compter de la date d'émission de la facture, ou 45 jours fin de mois.</p>
+        <p>Un acompte de 30 % est exigé à la commande. La préparation des commandes ne débute qu'à réception de cet acompte. <b>Le solde est payable à la livraison, à réception de la facture.</b></p>
 
         <h4>Pénalités de retard</h4>
         <p>Conformément à l'article L441-10 du Code de commerce, tout retard de paiement entraîne de plein droit, sans qu'un rappel soit nécessaire, l'application de pénalités de retard calculées au taux d'intérêt appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10 points de pourcentage.</p>
@@ -1565,17 +1602,19 @@ body.bloque{overflow:hidden}
         <h4>Escompte</h4>
         <p>Aucun escompte n'est accordé en cas de paiement anticipé.</p>
 
-        <h3>8. Réserve de propriété</h3>
-        <p>Les marchandises livrées demeurent la propriété d'EURL VINORISO jusqu'au paiement intégral de leur prix.</p>
+        <h3>8. Réserve de propriété et transfert des risques</h3>
+        <p>Les marchandises livrées demeurent la propriété de l'EURL VINORISO jusqu'au paiement intégral de leur prix en principal, frais et accessoires.</p>
+        <p>Nonobstant la clause de réserve de propriété, le transfert des risques de perte, de vol, de détérioration ou de casse des produits intervient <b>dès la livraison matérielle</b> des marchandises.</p>
 
-        <h3>9. Réclamations</h3>
-        <p>Toute réclamation relative à un défaut apparent ou à une non-conformité doit être formulée par écrit dans un délai de <span class="tbd">nombre de jours à définir</span> jours suivant la livraison.</p>
+        <h3>9. Réclamations et conservation des produits</h3>
+        <p>Toute réclamation relative à un défaut apparent ou à une non-conformité doit être signalée par écrit dans un délai de <b>48 heures</b> suivant la livraison, après inscription de réserves manuscrites sur le bon de transport en présence du livreur.</p>
+        <p>L'EURL VINORISO décline toute responsabilité quant à l'altération des produits — vins et denrées alimentaires d'épicerie fine — résultant d'un stockage inadapté par le client après livraison : exposition à la chaleur, à l'humidité ou au gel.</p>
 
         <h3>10. Boissons alcooliques</h3>
         <p>La vente de boissons alcooliques à des mineurs de moins de 18 ans est interdite. L'acheteur professionnel s'engage à ce que les produits ne soient pas remis à des personnes mineures. <b>L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</b></p>
 
         <h3>11. Droit applicable et litiges</h3>
-        <p>Les présentes conditions sont soumises au droit français. À défaut de résolution amiable, tout litige relève de la compétence exclusive du <span class="tbd">Tribunal de commerce compétent — à confirmer</span>, y compris en cas de pluralité de défendeurs ou d'appel en garantie.</p>
+        <p>Les présentes conditions sont régies par le droit français. En cas de contestation ou de litige relatif à la validité, à l'interprétation ou à l'exécution du contrat de vente, et à défaut de résolution amiable, le <b>Tribunal de commerce de Valenciennes</b> sera seul compétent, y compris en cas de pluralité de défendeurs ou d'appel en garantie.</p>
 
         <p style="margin-top:24px;padding:14px 16px;background:#FFF4D6;border-left:3px solid #C9A227;font-size:13.6px">
           <b>Note pour Vins et Délices :</b> ce texte est une trame de travail établie à partir des conditions figurant sur le dépliant 2026 et des mentions rendues obligatoires en B2B. Il ne remplace pas la relecture d'un professionnel du droit avant mise en ligne.
@@ -1609,8 +1648,9 @@ body.bloque{overflow:hidden}
     Ce document est un <b>récapitulatif de simulation</b>, établi automatiquement à partir des tarifs catalogue 2026.
     Il ne constitue pas un devis et n'a pas de valeur contractuelle. Un devis nominatif vous sera adressé après
     validation de la composition et des disponibilités.<br>
-    Prix unitaires en euros HT. Remise de 10 % appliquée dès 10 unités d'une même catégorie ; le panachage de
-    plusieurs catégories ne donne pas lieu à remise. Acompte de 30 % à la commande.
+    Prix unitaires en euros HT. Remise de 5 % dès 500 € HT de coffrets, 10 % dès 1 000 € HT ; le panachage de
+    plusieurs offres compte intégralement. Cartes cadeaux et ateliers hors assiette. Acompte de 30 % à la commande.
+    Livraison offerte dès 200 € HT sur Valenciennes Métropole, sinon 15 € HT ; au-delà, 1,50 € HT le kilomètre.
     Livraison garantie entre le 15 et le 23 décembre pour toute commande passée avant le 27 novembre 2026 ; au-delà, date de livraison convenue d'un commun accord.<br>
     L'abus d'alcool est dangereux pour la santé. À consommer avec modération.
     EURL VINORISO — RCS Valenciennes B 980 633 879.
@@ -1815,17 +1855,46 @@ var CATALOGUE=[
   {id:'gou2',fam:'gou',court:'Panier — Coup de Cœur',  ht:46.90, ttc:53.93},
   {id:'gou3',fam:'gou',court:'Panier — Prestige',      ht:95.00, ttc:109.58}
 ];
-var SEUIL_REMISE=10, TAUX_REMISE=0.10, SEUIL_FRANCO=150, PRIX_KM=1.50;
+/* ─── Barème de remise (CGV art. 3.1) ────────────────────────────────
+   Calculée sur le montant total HT de la commande DE COFFRETS, hors frais
+   de livraison. Les cartes cadeaux et les ateliers sont exclus de l'assiette.
+   Paliers rangés du plus élevé au plus bas : le premier atteint l'emporte. */
+var BAREME=[{seuil:1000,taux:0.10},{seuil:500,taux:0.05}];
+
+/* ─── Barème de livraison (CGV art. 5.1 et 5.2) ──────────────────────
+   Zone Valenciennes Métropole : offerte dès 200 € HT, sinon 15 € HT.
+   Hors zone : 1,50 € HT par kilomètre, aller simple, arrondi au km supérieur.
+   Le seuil de 200 € s'apprécie sur le montant facturé hors livraison,
+   cartes cadeaux comprises. */
+var SEUIL_FRANCO=200, FORFAIT_ZONE=15, PRIX_KM=1.50;
+
+/* Les 35 communes de Valenciennes Métropole, normalisées pour la comparaison.
+   Deux communes du Nord ne portant jamais le même nom, le rapprochement par
+   nom est fiable sans table de codes INSEE à maintenir. */
+var VM=['anzin','artres','aubry du hainaut','aulnoy lez valenciennes','beuvrages',
+'bruay sur l escaut','conde sur l escaut','crespin','curgies','estreux','famars',
+'fresnes sur escaut','hergnies','maing','marly','monchaux sur ecaillon','odomez',
+'onnaing','petite foret','preseau','prouvy','quarouble','querenaing','quievrechain',
+'rombies et marchipont','rouvignies','saint aybert','saint saulve','saultain',
+'sebourg','thivencelle','valenciennes','verchain maugre','vicq','vieux conde'];
+
+function normaliserCommune(n){
+  return (n||'').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')   /* accents */
+    .replace(/['’\-]/g,' ')                            /* apostrophes et traits d'union */
+    .replace(/\s+/g,' ').trim();
+}
+function dansVM(commune){ return VM.indexOf(normaliserCommune(commune))>=0; }
 
 /* Boutique : coordonnées de repli, affinées au chargement via l'API Adresse. */
 var BOUTIQUE={lat:50.3767,lon:3.5511};
-var VALENCIENNES={lat:50.3580,lon:3.5234};
 
 var panier={};                 /* id -> quantité */
 var carte={montant:50,qte:0};
 var atelier=false;
-var livraison='ss';
-var distanceKm=null, adresseOk=null;
+var livraison='retrait';
+var distanceKm=null, adresseOk=null, distanceSource=null;
+var parrain='';
 
 function eur(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
 
@@ -1893,14 +1962,22 @@ document.querySelectorAll('#seg2 button').forEach(function(b){
     document.querySelectorAll('#seg2 button').forEach(function(x){x.classList.remove('on')});
     b.classList.add('on'); livraison=b.dataset.liv;
     var wrap=document.getElementById('addrWrap');
-    wrap.classList.toggle('on',livraison==='out');
-    if(livraison==='out') setTimeout(function(){ pointerAdresse(false); },60);
+    wrap.classList.toggle('on',livraison==='livraison');
+    if(livraison==='livraison') setTimeout(function(){ pointerAdresse(false); },60);
     var h=document.getElementById('livHint');
-    if(livraison==='ss') h.textContent='Livraison offerte en un point unique sur Saint-Saulve.';
-    else if(livraison==='val') h.textContent='Offerte dès '+SEUIL_FRANCO+' € HT de commande sur Valenciennes et 10 km alentour.';
-    else h.innerHTML='Renseignez votre adresse ci-dessous&nbsp;: nous estimons la distance depuis la boutique et appliquons '+eur(PRIX_KM)+' HT par kilomètre.';
+    if(livraison==='retrait')
+      h.textContent='Vous venez chercher votre commande à Saint-Saulve, sur le créneau convenu. Aucun frais.';
+    else
+      h.innerHTML='Renseignez votre adresse&nbsp;: elle détermine la zone. Sur les 35 communes de Valenciennes Métropole la livraison est <b>offerte dès '+SEUIL_FRANCO+' € HT</b> (sinon '+eur(FORFAIT_ZONE)+' HT)&nbsp;; au-delà, '+eur(PRIX_KM)+' HT le kilomètre.';
     calculer();
   });
+});
+
+/* ---- parrainage ---- */
+document.getElementById('parrainNom').addEventListener('input',function(){
+  parrain=this.value.trim();
+  var f=document.getElementById('f-parrain'); if(f) f.value=parrain;
+  calculer();
 });
 
 /* Amène l'attention sur le champ d'adresse : mise en évidence brève,
@@ -1926,9 +2003,49 @@ function distance(a,b){
   var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
   return R*2*Math.atan2(Math.sqrt(s),Math.sqrt(1-s));
 }
-/* facteur d'allongement route/vol d'oiseau — à remplacer par une API de calcul
-   d'itinéraire lors de la mise en production pour une distance exacte */
+/* Repli : allongement moyen route / vol d'oiseau, utilisé uniquement si le
+   service d'itinéraire est injoignable. */
 var FACTEUR_ROUTE=1.30;
+
+/* ─── Calcul d'itinéraire routier (CGV art. 5.2) ──────────────────────
+   Service d'itinéraire de la Géoplateforme (IGN) : public, gratuit, sans clé,
+   même famille que l'API Adresse utilisée pour le géocodage. Trajet aller
+   simple depuis la boutique, itinéraire le plus court.
+   Limite annoncée : 5 requêtes par seconde et par adresse IP.
+   En cas d'échec, on retombe sur l'estimation à vol d'oiseau majorée. */
+var IGN_ITI='https://data.geopf.fr/navigation/itineraire';
+
+function extraireDistanceKm(d){
+  /* la réponse expose la distance selon la ressource interrogée : on cherche
+     la première valeur numérique exploitable plutôt que de parier sur une clé */
+  var v = d && (d.distance !== undefined ? d.distance
+            : (d.routes && d.routes[0] && d.routes[0].distance));
+  if(v===undefined||v===null) return null;
+  v = parseFloat(v);
+  if(!isFinite(v)||v<=0) return null;
+  /* distanceUnit=kilometer est demandé ; si le service répond en mètres,
+     une valeur supérieure à 2000 pour une livraison locale le trahit */
+  if(v>2000) v=v/1000;
+  return v;
+}
+
+function itineraireRoutier(dep,arr){
+  var u=IGN_ITI+'?resource=bdtopo-osrm'
+        +'&start='+dep.lon.toFixed(6)+','+dep.lat.toFixed(6)
+        +'&end='+arr.lon.toFixed(6)+','+arr.lat.toFixed(6)
+        +'&profile=car&optimization=shortest&getSteps=false&getBbox=false'
+        +'&distanceUnit=kilometer&timeUnit=minute&crs=EPSG:4326';
+  return fetch(u)
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      var km=extraireDistanceKm(d);
+      if(km===null) throw new Error('distance absente');
+      return {km:km, source:'routier'};
+    })
+    .catch(function(){
+      return {km:distance(dep,arr)*FACTEUR_ROUTE, source:'estimation'};
+    });
+}
 
 fetch('https://api-adresse.data.gouv.fr/search/?q=1%20bis%20rue%20Jean%20Moulin%20Saint-Saulve&postcode=59880&limit=1')
   .then(function(r){return r.json()})
@@ -1960,91 +2077,140 @@ lAddr.addEventListener('click',function(e){
   var b=e.target.closest('button[data-i]'); if(!b) return;
   var f=lAddr._data[parseInt(b.dataset.i,10)], c=f.geometry.coordinates, pt={lat:c[1],lon:c[0]};
   eAddr.value=f.properties.label; lAddr.classList.remove('on');
-  var dBoutique=distance(BOUTIQUE,pt)*FACTEUR_ROUTE;
-  var dValenciennes=distance(VALENCIENNES,pt);
-  var commune=(f.properties.city||'').toLowerCase();
-  adresseOk={label:f.properties.label, commune:commune, dVal:dValenciennes};
-  distanceKm=Math.round(dBoutique*10)/10;
+
+  var commune=f.properties.city||'';
+  var zone=dansVM(commune);
+  adresseOk={label:f.properties.label, commune:commune, zone:zone};
   rAddr.className='addr-res on';
-  if(commune.indexOf('saint-saulve')>=0){
-    rAddr.innerHTML='Vous êtes à Saint-Saulve : <b>livraison offerte</b>.';
-  } else if(dValenciennes<=10){
-    rAddr.innerHTML='À '+distanceKm.toLocaleString('fr-FR')+' km de la boutique, dans la zone Valenciennes + 10 km : <b>livraison offerte dès '+SEUIL_FRANCO+' € HT</b> de commande.';
-  } else {
-    rAddr.innerHTML='Distance routière estimée : <b>'+distanceKm.toLocaleString('fr-FR')+' km</b> — soit '+eur(distanceKm*PRIX_KM)+' HT de livraison.';
+
+  if(zone){
+    /* en zone, la distance n'entre pas dans le calcul : inutile d'interroger
+       le service d'itinéraire */
+    distanceKm=null; distanceSource=null;
+    rAddr.innerHTML='<b>'+commune+'</b> fait partie de Valenciennes Métropole : livraison <b>offerte dès '+
+      SEUIL_FRANCO+' € HT</b> de commande, sinon '+eur(FORFAIT_ZONE)+' HT.';
+    calculer();
+    return;
   }
+
+  distanceKm=null; distanceSource=null;
+  rAddr.innerHTML='<b>'+commune+'</b> est hors Valenciennes Métropole — calcul de l’itinéraire en cours…';
   calculer();
+
+  itineraireRoutier(BOUTIQUE,pt).then(function(res){
+    /* l'adresse a pu changer pendant l'appel : on ignore une réponse périmée */
+    if(!adresseOk || adresseOk.label!==f.properties.label) return;
+    distanceKm=Math.ceil(res.km);          /* arrondi au km supérieur, CGV art. 5.2 */
+    distanceSource=res.source;
+    rAddr.innerHTML= (res.source==='routier'
+        ? 'Itinéraire routier depuis la boutique : <b>'+distanceKm+' km</b> (aller simple, arrondi au km supérieur)'
+        : 'Service d’itinéraire indisponible — distance <b>estimée à '+distanceKm+' km</b>')
+      +' — soit '+eur(distanceKm*PRIX_KM)+' HT de livraison.';
+    calculer();
+  });
 });
 document.addEventListener('click',function(e){ if(!e.target.closest('#addrWrap')) lAddr.classList.remove('on'); });
 
 /* ---- calcul ---- */
+
+/* Taux applicable à une assiette de coffrets (CGV art. 3.1 et 3.2).
+   Le parrainage ouvre 10 % dès 500 € HT ; il n'est pas cumulable et le
+   plafond global reste 10 %, donc il suffit de prendre le meilleur des deux. */
+function tauxRemise(base, avecParrain){
+  var t=0;
+  for(var i=0;i<BAREME.length;i++){ if(base>=BAREME[i].seuil){ t=BAREME[i].taux; break; } }
+  if(avecParrain && base>=500) t=Math.max(t,0.10);
+  return t;
+}
+
 function calculer(){
-  var lignes=[], sousTotalHT=0, totalTTC=0, remises=0, nbArticles=0, presqueRemise=[];
+  var lignes=[], baseCoffrets=0, ttcCoffrets=0, nbArticles=0;
+  var avecParrain = parrain.length>0;
 
   CATALOGUE.forEach(function(p){
     var q=panier[p.id]||0;
     var pill=document.querySelector('[data-pill="'+p.id+'"]');
     var row=document.querySelector('[data-line="'+p.id+'"]');
     if(row) row.classList.toggle('active',q>0);
-    if(!q){ if(pill) pill.outerHTML='<span class="pill" data-pill="'+p.id+'"></span>'; return; }
-
+    if(pill) pill.outerHTML='<span class="pill" data-pill="'+p.id+'"></span>';
+    if(!q) return;
     nbArticles+=q;
-    var brutHT=q*p.ht, brutTTC=q*p.ttc;
-    var remisable=q>=SEUIL_REMISE;
-    var rem=remisable?brutHT*TAUX_REMISE:0;
-    sousTotalHT+=brutHT; remises+=rem;
-    totalTTC+=brutTTC*(remisable?(1-TAUX_REMISE):1);
-    if(!remisable) presqueRemise.push({nom:p.court,manque:SEUIL_REMISE-q,gain:SEUIL_REMISE*p.ht*TAUX_REMISE});
-
-    if(pill) pill.outerHTML='<span class="pill pill-remise'+(remisable?'':' pill-todo')+'" data-pill="'+p.id+'">'+
-      (remisable?'−10 %':'−'+(SEUIL_REMISE-q)+' pour −10 %')+'</span>';
-
-    lignes.push({nom:p.court,qte:q,pu:p.ht,brut:brutHT,rem:rem,remisable:remisable});
+    baseCoffrets+=q*p.ht;
+    ttcCoffrets+=q*p.ttc;
+    lignes.push({nom:p.court,qte:q,pu:p.ht,brut:q*p.ht,rem:0,coffret:true});
   });
 
-  /* cartes cadeaux : montant nominal, hors remise quantitative (ce ne sont pas des coffrets) */
+  /* La remise porte sur le total HT des coffrets, jamais sur une ligne isolée.
+     Elle est ensuite répartie au prorata : le taux étant uniforme sur toute
+     l'assiette, chaque ligne perd la même fraction de son HT ET de son TTC,
+     ce qui préserve les deux taux de TVA (20 % sur le vin, 5,5 % sur
+     l'épicerie fine) sans avoir à les séparer. */
+  var taux=tauxRemise(baseCoffrets, avecParrain);
+  var remises=baseCoffrets*taux;
+  var totalTTC=ttcCoffrets*(1-taux);
+  lignes.forEach(function(l){ if(l.coffret) l.rem=l.brut*taux; });
+
+  /* Cartes cadeaux : hors assiette de remise (CGV art. 3.1 — la remise porte
+     sur la commande de coffrets). Comptées en revanche dans le seuil de
+     livraison, qui vise « le montant de la commande ». */
   var totalCartes=carte.qte*carte.montant;
   var rowC=document.getElementById('lineCarte');
   rowC.classList.toggle('active',carte.qte>0);
   if(carte.qte>0){
-    sousTotalHT+=totalCartes; totalTTC+=totalCartes; nbArticles+=carte.qte;
-    lignes.push({nom:'Cartes cadeaux',qte:carte.qte,pu:carte.montant,brut:totalCartes,rem:0,remisable:false,carte:true});
+    totalTTC+=totalCartes; nbArticles+=carte.qte;
+    lignes.push({nom:'Cartes cadeaux',qte:carte.qte,pu:carte.montant,brut:totalCartes,rem:0,carte:true});
   }
+
+  var sousTotalHT=baseCoffrets+totalCartes;
+  var apresRemise=sousTotalHT-remises;
 
   var body=document.getElementById('recapBody'), vide=document.getElementById('recapEmpty');
   if(!lignes.length && !atelier){
     body.style.display='none'; vide.style.display='block';
-    ETAT={lignes:[],sousTotal:0,remises:0,liv:'Offerte',fraisLiv:0,totalHT:0,totalTTC:0,atelier:false,nb:0};
+    ETAT={lignes:[],sousTotal:0,remises:0,liv:'Offerte',mode:'Retrait en boutique',fraisLiv:0,
+          totalHT:0,totalTTC:0,atelier:false,nb:0,taux:0,parrain:parrain};
     syncFormulaire(); return;
   }
   body.style.display='block'; vide.style.display='none';
 
   document.getElementById('totaux').style.display=lignes.length?'block':'none';
+  /* Les lignes sont affichées au montant brut : la remise porte sur la commande
+     entière, pas sur une ligne, et figure donc sur sa propre ligne plus bas.
+     L'afficher aux deux endroits donnerait l'impression d'une double déduction. */
   document.getElementById('recapLines').innerHTML=lignes.map(function(l){
     return '<div class="rline">'+
-      '<div class="rline-top"><span class="rline-name">'+l.nom+'</span><span class="rline-amt">'+eur(l.brut-l.rem)+'</span></div>'+
+      '<div class="rline-top"><span class="rline-name">'+l.nom+'</span><span class="rline-amt">'+eur(l.brut)+'</span></div>'+
       '<div class="rline-sub"><span>'+l.qte+' × '+eur(l.pu)+(l.carte?'':' HT')+'</span>'+
-      (l.rem?'<span class="rem">remise −'+eur(l.rem)+'</span>':'')+'</div></div>';
-  }).join('') || '<p style="font-size:14.6px;color:#7A5A5E;margin:0 0 4px">Aucun coffret — seul un atelier est demandé.</p>';
+      (l.carte?'<span style="opacity:.6">hors remise</span>':'')+
+      '</div></div>';
+  }).join('');
 
-  var apresRemise=sousTotalHT-remises;
-
-  /* livraison */
+  /* ─── livraison ─── */
   var fraisLiv=0, txtLiv='Offerte', labelLiv='Livraison', attenteAdresse=false;
-  if(livraison==='val'){
-    if(apresRemise>=SEUIL_FRANCO){ txtLiv='Offerte'; }
-    else { txtLiv='Nous consulter'; labelLiv='Livraison <span style="font-size:12px;opacity:.7">(offerte dès '+SEUIL_FRANCO+' € HT)</span>'; }
-  } else if(livraison==='out'){
-    if(adresseOk && adresseOk.commune.indexOf('saint-saulve')>=0){ txtLiv='Offerte'; }
-    else if(adresseOk && adresseOk.dVal<=10){
-      if(apresRemise>=SEUIL_FRANCO){ txtLiv='Offerte'; }
-      else { txtLiv='Nous consulter'; labelLiv='Livraison <span style="font-size:12px;opacity:.7">(offerte dès '+SEUIL_FRANCO+' € HT)</span>'; }
+  var manqueFranco=0;
+
+  var modeLiv='Retrait en boutique';
+  if(livraison==='retrait'){
+    txtLiv='Offerte'; labelLiv='Retrait en boutique';
+  } else if(!adresseOk){
+    modeLiv='Livraison — adresse à préciser';
+    txtLiv='À calculer'; attenteAdresse=true;
+  } else if(adresseOk.zone){
+    modeLiv='Livraison — '+adresseOk.commune+' (Valenciennes Métropole)';
+    if(apresRemise>=SEUIL_FRANCO){ txtLiv='Offerte'; labelLiv='Livraison <span style="font-size:12px;opacity:.7">(Valenciennes Métropole)</span>'; }
+    else {
+      fraisLiv=FORFAIT_ZONE; txtLiv=eur(FORFAIT_ZONE);
+      manqueFranco=SEUIL_FRANCO-apresRemise;
+      labelLiv='Livraison <span style="font-size:12px;opacity:.7">(forfait — offerte dès '+SEUIL_FRANCO+' € HT)</span>';
     }
-    else if(distanceKm!==null){
-      fraisLiv=distanceKm*PRIX_KM; txtLiv=eur(fraisLiv);
-      labelLiv='Livraison <span style="font-size:12px;opacity:.7">('+distanceKm.toLocaleString('fr-FR')+' km × '+eur(PRIX_KM)+')</span>';
-    }
-    else { txtLiv='À calculer'; attenteAdresse=true; }
+  } else if(distanceKm!==null){
+    modeLiv='Livraison — '+adresseOk.commune+' ('+distanceKm+' km)';
+    fraisLiv=distanceKm*PRIX_KM; txtLiv=eur(fraisLiv);
+    labelLiv='Livraison <span style="font-size:12px;opacity:.7">('+distanceKm+' km × '+eur(PRIX_KM)+
+      (distanceSource==='estimation'?', estimé':'')+')</span>';
+  } else {
+    modeLiv='Livraison — '+adresseOk.commune;
+    txtLiv='Calcul en cours…'; attenteAdresse=false;
   }
 
   document.getElementById('tLiv').classList.toggle('attente',attenteAdresse);
@@ -2053,34 +2219,67 @@ function calculer(){
   var totalHT=apresRemise+fraisLiv;
   document.getElementById('tSub').textContent=eur(sousTotalHT);
   document.getElementById('rowDisc').style.display=remises>0?'flex':'none';
+  document.getElementById('discLabel').textContent=
+    'Remise '+Math.round(taux*100)+' %'+(avecParrain&&taux>=0.10?' (parrainage)':'');
   document.getElementById('tDisc').textContent='−'+eur(remises);
   document.getElementById('livLabel').innerHTML=labelLiv;
-  document.getElementById('tLiv').textContent=txtLiv;
+  document.getElementById('tLiv').innerHTML=txtLiv;
   document.getElementById('tTot').textContent=eur(totalHT);
   document.getElementById('tNote').innerHTML=
     'Acompte de 30 % à la commande : <b>'+eur(totalHT*0.30)+' HT</b>.<br>'+
     'Total TTC estimé : <b>'+eur(totalTTC+fraisLiv*1.20)+'</b>'+
     (carte.qte>0?' — carte cadeau au montant nominal, la TVA s’applique lors de l’achat en boutique.':'.');
 
+  /* ─── le message de palier ───────────────────────────────────────────
+     Un barème par paliers crée des zones où le client paie plus cher en
+     commandant moins. Plutôt que de les taire, on les signale : c'est ce
+     qui sert le client, et accessoirement ce qui fait monter le panier. */
   var flag=document.getElementById('flagDisc'), ftxt=document.getElementById('flagDiscTxt');
+  var parts=[], ton='flag';
+
+  /* ce qui est acquis se dit toujours en premier */
   if(remises>0){
-    flag.className='flag ok'; flag.style.display='flex';
-    ftxt.innerHTML='Remise de 10 % appliquée sur '+(lignes.filter(function(l){return l.remisable}).length)+
-      ' ligne'+(lignes.filter(function(l){return l.remisable}).length>1?'s':'')+' — <b>'+eur(remises)+' d’économie</b>.';
-  } else if(presqueRemise.length){
-    var pr=presqueRemise.sort(function(a,b){return b.gain-a.gain})[0];
-    flag.className='flag'; flag.style.display='flex';
-    ftxt.innerHTML='La remise s’applique par référence, dès '+SEUIL_REMISE+' unités d’une même catégorie. Encore <b>'+
-      pr.manque+'</b> « '+pr.nom+' » et vous économisez <b>'+eur(pr.gain)+'</b>.';
-  } else { flag.style.display='none'; }
+    parts.push('Remise de '+Math.round(taux*100)+' % appliquée'+
+      (avecParrain&&taux>=0.10?' au titre du parrainage':'')+' — <b>'+eur(remises)+' d’économie</b>.');
+    ton='flag ok';
+  }
+
+  /* puis ce qui est à portée. Un barème par paliers crée des zones où le
+     client paie plus cher en commandant moins : autant le lui dire. */
+  var nudgeLiv = (manqueFranco>0 && manqueFranco<FORFAIT_ZONE);
+  if(baseCoffrets>0 && taux<0.10 && !nudgeLiv){
+    var cible = baseCoffrets<500 ? 500 : 1000;
+    var tauxCible = (cible===500) ? (avecParrain?0.10:0.05) : 0.10;
+    var manque = cible-baseCoffrets;
+    var netActuel = baseCoffrets*(1-taux);
+    var netCible  = cible*(1-tauxCible);
+    if(netCible<netActuel){
+      parts.push('Ajoutez <b>'+eur(manque)+'</b> de coffrets et vous <b>payez '+eur(netActuel-netCible)+
+        ' de moins</b> tout en recevant davantage : vous passez à '+Math.round(tauxCible*100)+' %.');
+      ton='flag ok';
+    } else {
+      parts.push('Encore <b>'+eur(manque)+'</b> de coffrets pour passer à <b>'+Math.round(tauxCible*100)+
+        ' %</b> de remise'+(remises>0?'':', soit '+eur(cible*tauxCible)+' d’économie')+'.');
+    }
+  }
+
+  if(nudgeLiv){
+    parts.push('Ajoutez <b>'+eur(manqueFranco)+'</b> et la <b>livraison devient offerte</b> : '+
+      eur(FORFAIT_ZONE-manqueFranco)+' d’économie.');
+    ton='flag ok';
+  }
+
+  if(parts.length){ flag.className=ton; flag.style.display='flex'; ftxt.innerHTML=parts.join(' '); }
+  else { flag.style.display='none'; }
 
   document.getElementById('flagAtelier').style.display=atelier?'flex':'none';
 
-  ETAT={lignes:lignes,sousTotal:sousTotalHT,remises:remises,liv:txtLiv,fraisLiv:fraisLiv,
-        totalHT:totalHT,totalTTC:totalTTC+fraisLiv*1.20,atelier:atelier,nb:nbArticles};
+  ETAT={lignes:lignes,sousTotal:sousTotalHT,remises:remises,liv:txtLiv.replace(/<[^>]+>/g,''),
+        mode:modeLiv,fraisLiv:fraisLiv,totalHT:totalHT,totalTTC:totalTTC+fraisLiv*1.20,atelier:atelier,
+        nb:nbArticles,taux:taux,parrain:parrain};
   syncFormulaire();
 }
-var ETAT={lignes:[],sousTotal:0,remises:0,liv:'Offerte',fraisLiv:0,totalHT:0,totalTTC:0,atelier:false,nb:0};
+var ETAT={lignes:[],sousTotal:0,remises:0,liv:'Retrait en boutique',fraisLiv:0,totalHT:0,totalTTC:0,atelier:false,nb:0,taux:0,parrain:''};
 
 /* ---- report de la composition dans le formulaire de demande ---- */
 function syncFormulaire(){
@@ -2094,13 +2293,22 @@ function syncFormulaire(){
   } else {
     var txt=[];
     ETAT.lignes.forEach(function(l){
-      h+='<div class="rf-line"><span>'+l.qte+' × '+l.nom+'</span><b>'+eur(l.brut-l.rem)+'</b></div>';
-      txt.push(l.qte+' x '+l.nom+' = '+eur(l.brut-l.rem)+(l.rem?' (remise -'+eur(l.rem)+')':''));
+      h+='<div class="rf-line"><span>'+l.qte+' × '+l.nom+'</span><b>'+eur(l.brut)+'</b></div>';
+      txt.push(l.qte+' x '+l.nom+' = '+eur(l.brut));
     });
-    if(ETAT.atelier){ h+='<div class="rf-line"><span>Atelier dégustation</span><b>sur devis</b></div>'; txt.push('Atelier dégustation : sur devis'); }
+    if(ETAT.atelier){ h+='<div class="rf-line"><span>Atelier dégustation</span><b>à voir ensemble</b></div>'; txt.push('Atelier dégustation : conditions et tarif à voir en boutique'); }
+    if(ETAT.remises>0){
+      h+='<div class="rf-line"><span>Remise '+Math.round(ETAT.taux*100)+' %'+(ETAT.parrain?' (parrainage)':'')+'</span><b>−'+eur(ETAT.remises)+'</b></div>';
+      txt.push('Remise '+Math.round(ETAT.taux*100)+'% = -'+eur(ETAT.remises)+(ETAT.parrain?' (parrainage : '+ETAT.parrain+')':''));
+    }
+    h+='<div class="rf-line"><span>'+(ETAT.mode||'Livraison')+'</span><b>'+(ETAT.fraisLiv?eur(ETAT.fraisLiv):'offerte')+'</b></div>';
+    txt.push((ETAT.mode||'Livraison')+' : '+(ETAT.fraisLiv?eur(ETAT.fraisLiv):'offerte'));
+    if(ETAT.parrain) txt.push('Parrain déclaré : '+ETAT.parrain);
     h+='<div class="rf-line rf-total"><span>Total HT '+(ETAT.fraisLiv?'(livraison incluse)':'')+'</span><b>'+eur(ETAT.totalHT)+'</b></div>';
     document.getElementById('f-compo').value=txt.join(' | ');
     document.getElementById('f-total').value=ETAT.totalHT.toFixed(2);
+    var fp=document.getElementById('f-parrain'); if(fp && !fp.value) fp.value=ETAT.parrain||'';
+    var fr=document.getElementById('f-retrait'); if(fr) fr.value=ETAT.mode||'Retrait en boutique';
   }
   box.innerHTML=h;
 }
@@ -2124,19 +2332,22 @@ document.getElementById('btnPrint').addEventListener('click',function(){
     'Établi le '+d.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})+
     (soc?' — à l’attention de '+soc:'');
 
+  /* Le devis présente les lignes au brut : la remise porte sur la commande
+     entière et figure sur sa propre ligne dans le pied de tableau. */
   var rows=ETAT.lignes.map(function(l){
-    return '<tr><td>'+l.nom+'</td><td class="r">'+l.qte+'</td><td class="r">'+eur(l.pu)+'</td>'+
-           '<td class="r">'+(l.rem?'−'+eur(l.rem):'—')+'</td><td class="r">'+eur(l.brut-l.rem)+'</td></tr>';
+    return '<tr><td>'+l.nom+(l.carte?' <i>(hors remise)</i>':'')+'</td><td class="r">'+l.qte+'</td>'+
+           '<td class="r">'+eur(l.pu)+'</td><td class="r">'+eur(l.brut)+'</td></tr>';
   }).join('');
-  if(ETAT.atelier) rows+='<tr><td>Atelier dégustation</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">sur devis</td></tr>';
+  if(ETAT.atelier) rows+='<tr><td>Atelier dégustation</td><td class="r">—</td><td class="r">—</td><td class="r">à voir en boutique</td></tr>';
 
   document.getElementById('psBody').innerHTML=
     '<table><thead><tr><th>Désignation</th><th class="r">Qté</th><th class="r">P.U. HT</th>'+
-    '<th class="r">Remise</th><th class="r">Total HT</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<th class="r">Montant HT</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<table style="margin-top:4px"><tbody>'+
     '<tr><td>Sous-total HT</td><td class="r">'+eur(ETAT.sousTotal)+'</td></tr>'+
-    (ETAT.remises>0?'<tr><td>Remises quantitatives</td><td class="r">−'+eur(ETAT.remises)+'</td></tr>':'')+
-    '<tr><td>Livraison</td><td class="r">'+ETAT.liv+'</td></tr>'+
+    (ETAT.remises>0?'<tr><td>Remise '+Math.round(ETAT.taux*100)+' %'+(ETAT.parrain?' (parrainage — '+ETAT.parrain+')':'')+'</td><td class="r">−'+eur(ETAT.remises)+'</td></tr>':'')+
+    (ETAT.parrain?'<tr><td>Parrain déclaré</td><td class="r">'+ETAT.parrain+'</td></tr>':'')+
+    '<tr><td>'+(ETAT.mode||'Livraison')+'</td><td class="r">'+(ETAT.fraisLiv?eur(ETAT.fraisLiv):'offerte')+'</td></tr>'+
     '<tr><td class="ps-tot">Total HT</td><td class="r ps-tot">'+eur(ETAT.totalHT)+'</td></tr>'+
     '<tr><td>Total TTC estimé</td><td class="r">'+eur(ETAT.totalTTC)+'</td></tr>'+
     '<tr><td>Acompte à la commande (30 %)</td><td class="r">'+eur(ETAT.totalHT*0.30)+' HT</td></tr>'+
