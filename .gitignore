@@ -4,3 +4,23 @@ node_modules/
 *.log
 .env
 .env.local
+
+# Secrets et identifiants — ne jamais versionner
+.env.*
+*.pem
+*.key
+*.p12
+secrets/
+*token*.txt
+
+# Fichiers de travail (hors site)
+_to_delete/
+*.bak
+*.tmp
+*.psd
+*.ai
+*.indd
+*.mp4
+Thumbs.db
+.vscode/
+.idea/
